@@ -1,7 +1,7 @@
 import numpy as np
 import MDAnalysis as mda
 
-from res_func_grp import BACKBONE, SIDECHAINS
+from .res_func_grp import BACKBONE, SIDECHAINS
 
 class UniqueResidues:
     def __init__(self):
