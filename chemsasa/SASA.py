@@ -4,7 +4,7 @@ import freesasa
 from pathlib import Path
 from datetime import datetime
 from collections import defaultdict
-from res_func_grp import BACKBONE, SIDECHAINS
+from .res_func_grp import BACKBONE, SIDECHAINS
 
 class SASA:
     def __init__(self, topology, trajectory=None, unique_residues=None,
