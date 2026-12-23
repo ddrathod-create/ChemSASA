@@ -7,8 +7,7 @@ import pytest
 
 from chemsasa.UniqueResidues import UniqueResidues
 
-UBQ = str(Path(__file__).resolve().parents[1] / "data" / "1UBQ.pdb")
-
+UBQ = str(Path(__file__).resolve().parent / "data" / "1UBQ.pdb")
 
 EXPECTED = {"aliphatic_C": 6, "amide_N": 2, "carbonyl_O": 2, "hydroxyl_O": 1}
 
