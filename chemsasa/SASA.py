@@ -4,6 +4,7 @@ import freesasa
 from pathlib import Path
 from datetime import datetime
 from collections import defaultdict
+from .UniqueResidues import UniqueResidues
 from .res_func_grp import BACKBONE, SIDECHAINS
 
 class SASA:
