@@ -150,6 +150,11 @@ def test_trajectory_output_files(two_frames, tmp_path):
 
 # ---------- setup helpers ----------
 
+def test_default_radii(tmp_path):
+    sasa = SASA(UBQ, output_dir=tmp_path)
+    total = sasa.run_trajectory()[0]
+    assert total[0] == pytest.approx(UBQ_TOTAL, rel=1e-3)
+
 def test_setup_labels(ubq):
     expected = set(BACKBONE.values())
     for sidechain in SIDECHAINS.values():
