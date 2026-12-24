@@ -77,9 +77,13 @@ class SASA:
     # ---------------- static structure (PDB, single frame only) ----------------
 
     def calculate_sasa_structure(self):
-        """Uses freesasa's own file parser directly on self.topology
-        returns freesasa.Structure and freesasa.Result objects."""
-        structure = freesasa.Structure(self.topology, classifier=self.classifier, options={'hetatm': True})
+        """Build a freesasa structure from the selected atoms."""
+        structure = freesasa.Structure()
+        for atom, position in zip(self.atomgroup, self.atomgroup.positions):
+            x, y, z = (float(v) for v in position)
+            structure.addAtom(atom.name, atom.resname, str(atom.resid),
+                              atom.segid[:1], x, y, z)
+        structure.setRadii(self.radii.tolist())
         result = freesasa.calc(structure, parameters=self.parameters)
         return structure, result
 
