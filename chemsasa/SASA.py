@@ -17,7 +17,7 @@ class SASA:
         self.topology = topology
         self.trajectory = trajectory
         self.has_trajectory = trajectory is not None
-        self.classifier_path = classifier_path
+        self.classifier_path = classifier_path or DEFAULT_RADII
         self.select = select
         self.output_dir = Path(output_dir) if output_dir else None
 
@@ -25,7 +25,7 @@ class SASA:
         self.atomgroup = self.universe.select_atoms(select)
         self.unique_residues = unique_residues or UniqueResidues()
 
-        self.classifier = freesasa.Classifier(classifier_path)
+        self.classifier = freesasa.Classifier(self.classifier_path)
         self.parameters = freesasa.Parameters({
             'algorithm': freesasa.LeeRichards,
             'probe-radius': 1.4,
