@@ -147,7 +147,7 @@
       "CD": "aliphatic_C",
       "OE1": "carbonyl_O",
       "NE2": "amide_N"
-    }
+    },
   "MSE": {
     "CB": "aliphatic_C", 
     "CG": "aliphatic_C", 
