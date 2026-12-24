@@ -240,3 +240,11 @@ def test_mapping_matches_json():
     data = json.loads((DATA / "res-func-grp.json").read_text(encoding="utf-8"))
     assert data["backbone"] == BACKBONE
     assert data["sidechains"] == SIDECHAINS
+
+
+# ---------- defaults ----------
+
+def test_without_unique_residues(tmp_path):
+    sasa = SASA(UBQ, classifier_path=CONFIG, output_dir=tmp_path)
+    groups = sasa.run_trajectory()[2]
+    assert groups.sum() > 0
