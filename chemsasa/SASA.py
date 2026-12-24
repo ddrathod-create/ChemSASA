@@ -20,7 +20,7 @@ class SASA:
 
         self.universe = mda.Universe(topology, trajectory) if trajectory else mda.Universe(topology)
         self.atomgroup = self.universe.select_atoms(select)
-        self.unique_residues = unique_residues
+        self.unique_residues = unique_residues or UniqueResidues()
 
         self.classifier = freesasa.Classifier(classifier_path)
         self.parameters = freesasa.Parameters({
