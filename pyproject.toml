@@ -2,30 +2,34 @@
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
-
 [project]
 name = "chemsasa"
 version = "0.1.0"
 description = "Chemical functional group-based solvent-accessible surface area analysis for protein structures and molecular dynamics trajectories."
 readme = "README.md"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
 
 authors = [
     { name = "Dhanashri Rathod" }
 ]
 
 dependencies = [
-    "numpy==2.4.6",
-    "MDAnalysis==2.10.0",
-    "freesasa==2.2.1",
+    "numpy>=1.26",
+    "MDAnalysis>=2.10.0",
+    "freesasa>=2.2.1",
 ]
 
+[project.optional-dependencies]
+test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/ddrathod-create/ChemSASA"
 Repository = "https://github.com/ddrathod-create/ChemSASA"
 
-
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["chemsasa*"]
+
+[tool.setuptools.package-data]
+chemsasa = ["data/*", "tests/data/*"]
