@@ -10,9 +10,9 @@ from chemsasa.SASA import SASA
 from chemsasa.UniqueResidues import UniqueResidues
 from chemsasa.res_func_grp import BACKBONE, SIDECHAINS
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = Path(__file__).resolve().parent / "data"
 CONFIG = str(DATA / "freesasa_richards1977.config")
-UBQ = str(Path(__file__).resolve().parent / "data" / "1UBQ.pdb")
+UBQ = str(DATA / "1UBQ.pdb")
 PROBE = 1.4
 UBQ_TOTAL = 4815.1103330772685
 
