@@ -7,6 +7,8 @@ from collections import defaultdict
 from .UniqueResidues import UniqueResidues
 from .res_func_grp import BACKBONE, SIDECHAINS
 
+DEFAULT_RADII = str(Path(__file__).resolve().parent / "data" / "freesasa_richards1977.config")
+
 class SASA:
     def __init__(self, topology, trajectory=None, unique_residues=None,
                  classifier_path=None,
